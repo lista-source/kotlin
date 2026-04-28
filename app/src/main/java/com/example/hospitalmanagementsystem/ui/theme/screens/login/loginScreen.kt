@@ -48,14 +48,18 @@ import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.layout.ContentScale
+import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import androidx.lifecycle.viewmodel.compose.viewModel
 import androidx.navigation.NavController
 import androidx.navigation.compose.rememberNavController
 import com.example.hospitalmanagementsystem.R
+import com.example.hospitalmanagementsystem.data.AuthViewModel
+import com.example.hospitalmanagementsystem.navigation.ROUTE_DASHBOARD
 import com.example.hospitalmanagementsystem.navigation.ROUTE_LOGIN
 import com.example.hospitalmanagementsystem.navigation.ROUTE_REGISTER
 
@@ -64,11 +68,15 @@ fun LoginScreen(navController: NavController) {
 
     var email by remember { mutableStateOf("") }
     var password by remember { mutableStateOf("") }
+    val authViewModel: AuthViewModel = viewModel()
+    val context = LocalContext.current
+    val isEmailValid = email.contains("@") && email.contains(".")
+
 
 
     val infiniteTransition = rememberInfiniteTransition(label = "bg")
     val animColor1 by infiniteTransition.animateColor(
-        initialValue = Color(0xFF6A11CB),
+        initialValue = Color(0xFF00897B),
         targetValue = Color(0xFF2575FC),
         animationSpec = infiniteRepeatable(
             animation = tween(3000, easing = LinearEasing),
@@ -76,8 +84,8 @@ fun LoginScreen(navController: NavController) {
         ), label = "c1"
     )
     val animColor2 by infiniteTransition.animateColor(
-        initialValue = Color(0xFF2575FC),
-        targetValue = Color(0xFF6A11CB),
+        initialValue = Color(0xFF004D40),
+        targetValue = Color(0xFF607D8B),
         animationSpec = infiniteRepeatable(
             animation = tween(3000, easing = LinearEasing),
             repeatMode = RepeatMode.Reverse
@@ -156,6 +164,7 @@ fun LoginScreen(navController: NavController) {
                     OutlinedTextField(
                         value = email,
                         onValueChange = { email = it },
+                        isError = email.isNotEmpty() && !isEmailValid,
                         label = { Text("Enter Email") },
                         placeholder = { Text("Please enter your email") },
                         leadingIcon = {
@@ -171,7 +180,12 @@ fun LoginScreen(navController: NavController) {
                         singleLine = true,
                         modifier = Modifier.fillMaxWidth(),
                         shape = RoundedCornerShape(12.dp)
+
+
                     )
+                    if (!isEmailValid && email.isNotEmpty()) {
+                        Text("Invalid email", color = Color.Red, fontSize = 12.sp)
+                    }
 
                     Spacer(modifier = Modifier.height(12.dp))
 
@@ -202,7 +216,15 @@ fun LoginScreen(navController: NavController) {
                     Spacer(modifier = Modifier.height(20.dp))
 
                     Button(
-                        onClick = {},
+                        onClick = {
+                            authViewModel.login(
+                                email = email,
+                                password = password,
+                                navController = navController,
+                                context = context
+                            )
+                            navController.navigate(ROUTE_DASHBOARD)
+                        },
                         modifier = Modifier.fillMaxWidth(),
                         shape = RoundedCornerShape(12.dp)
                     ) {

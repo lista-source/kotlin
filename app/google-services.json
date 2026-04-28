@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "436368905873",
+    "project_id": "management-a9aa6",
+    "storage_bucket": "management-a9aa6.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:436368905873:android:8b0e2017765354dd895130",
+        "android_client_info": {
+          "package_name": "com.example.hospitalmanagementsystem"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyBQYW9YZvZq5K0FzdkgVUCdxZj4P7ZrLRk"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}
